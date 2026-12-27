@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>披薩分數店</title>
+<meta name="claude:search" content="給國小四年級的分數練習遊戲：小朋友當披薩店老闆，把披薩一片一片裝盒，或把盒子拆回片，再寫出分數。五個關卡依序認識單位分數、真分數、假分數和帶分數，附英文名詞卡和三層提示，全部完成後有打烊結局。畫面是紅白棚子的披薩店，平板、手機、電腦都能玩。Fraction game, improper fractions, mixed numbers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--red:#c9302c;--deep:#8e1b1f;--yel:#ffcf4d;--ink:#3a1414;--paper:#fff;--teal:#0b6e6e;--kraft:#d9a868}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--red);color:var(--ink);font:500 17px/1.5 "Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+svg{display:block}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;font-weight:900;margin:0 .15em}
+.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:.11em solid}
+.mx{display:inline-flex;align-items:center;vertical-align:middle;font-weight:900}
+.go{background:var(--teal);color:#fff;font-weight:900;font-size:19px;min-height:52px;padding:8px 26px;border-radius:26px;box-shadow:0 4px 0 #064646}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #064646}
+.go:disabled{background:#b9b2ae;box-shadow:0 4px 0 #948d89;cursor:default}
+.sub{background:#f3e4d8;font-weight:700;min-height:48px;padding:6px 18px;border-radius:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(16px,calc(50vw - 560px))}
+h1{font-size:23px;line-height:1.1;margin:0;font-weight:900;flex:1}
+nav{display:flex;gap:6px;order:3}
+nav button{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--deep);font-weight:900;font-size:19px;position:relative}
+nav button.done{background:var(--yel)}
+nav button[aria-current]{box-shadow:0 0 0 3px var(--deep),0 0 0 6px #fff}
+#book{background:#fff;color:var(--deep);font-weight:700;border-radius:22px;min-height:44px;padding:4px 16px}
+@media(max-width:560px){nav{width:100%;justify-content:space-between}nav button{flex:1;border-radius:22px;max-width:62px}}
+</style>
+<header>
+<h1>披薩分數店</h1>
+<nav id="nav" aria-label="關卡"></nav>
+<button id="book">名詞卡</button>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);}
+#shop{background:var(--yel);position:relative;padding:34px 16px 0;overflow:hidden;display:flex;align-items:flex-end;gap:8px;min-height:158px}
+#shop::before{content:"";position:absolute;inset:0 0 auto;height:24px;background:repeating-linear-gradient(90deg,var(--red) 0 32px,#fff 32px 64px);-webkit-mask:radial-gradient(circle at 16px 8px,#000 16px,#0000 16.5px) 0 0/32px 24px;mask:radial-gradient(circle at 16px 8px,#000 16px,#0000 16.5px) 0 0/32px 24px}
+#who{width:112px;flex:none}
+#who.yay{animation:hop .5s 2}
+@keyframes hop{50%{transform:translateY(-12px)}}
+#say{background:#fff;border-radius:20px;padding:10px 16px;margin-bottom:22px;position:relative;font-size:19px;font-weight:700;line-height:1.4}
+#say::before{content:"";position:absolute;left:-12px;bottom:16px;border:8px solid #0000;border-right-color:#fff;border-left:0;border-right-width:13px}
+#say b{font-size:26px;color:var(--red);font-weight:900}
+#bench{background:var(--red);padding:16px;border-top:12px solid #a4622f;min-height:230px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+#boxes{display:flex;justify-content:center;gap:12px;flex-wrap:nowrap}
+#boxes>*{flex:0 1 190px;padding:0}
+#boxes svg{width:100%}
+.shut{cursor:pointer}
+.lid.new{animation:lid .45s ease-out;transform-origin:60px 4px}
+@keyframes lid{from{transform:scaleY(0)}}
+.w.new{animation:drop .3s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-22px)}}
+.wob{animation:wob .5s infinite}
+@keyframes wob{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#tray{background:#fff;border-radius:60px;min-height:92px;padding:12px 24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;color:#7b5a50}
+#tray svg{width:58px}
+#src{display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;font-weight:700}
+#pick{touch-action:none;background:#fff;border-radius:50%;width:92px;height:92px;padding:14px 12px;flex:none;box-shadow:0 5px 0 #0003;cursor:grab}
+#pick:active{transform:scale(.94)}
+#src .sub{color:var(--ink);white-space:nowrap;padding:6px 14px}
+@media(max-width:599px){.op #boxes>*{flex-basis:118px}.op #tray{border-radius:36px;padding:10px 14px}.op #tray svg{width:50px}}
+#shop.all{justify-content:center}#shop.all #say{display:none}
+#shop.all #who{width:100%;max-width:640px;display:flex;gap:6px}#shop.all #who svg{flex:1;animation:hop .6s 4}
+#shop.all #who svg:nth-child(even){animation-delay:.3s}
+.shutdown{position:relative;overflow:hidden}
+#sign{align-self:center;background:#fff;border:8px solid #a4622f;border-radius:22px;padding:14px 34px 16px;text-align:center;position:relative;margin-top:26px;font-weight:700}
+#sign::before{content:"";position:absolute;left:50%;top:-40px;width:58px;height:58px;margin-left:-29px;border:solid #5d1013;border-width:5px 0 0 5px;transform:rotate(45deg);z-index:-1}
+#sign{z-index:1}#sign b{display:block;font-size:44px;line-height:1.2;font-weight:900;color:var(--deep)}
+#conf i{position:absolute;top:-20px;width:11px;height:17px;border-radius:3px;animation:fall 2.6s ease-in 2 both}
+@keyframes fall{to{transform:translateY(560px) rotate(500deg)}}
+#ghost{position:fixed;width:84px;pointer-events:none;z-index:9;translate:-50% -60%}
+#hand{position:fixed;width:58px;z-index:20;pointer-events:none;transition:left .55s,top .55s;filter:none}
+#hand.tap{animation:tap .4s}
+@keyframes tap{50%{transform:scale(.8)}}
+</style>
+<main>
+<section id="stage">
+<div id="shop"><div id="who"></div><div id="say"></div></div>
+<div id="bench"></div>
+</section>
+
+<style>
+#panel{background:var(--paper);padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+#ask{margin:0;font-size:20px;font-weight:700;line-height:1.5;max-width:30em;text-wrap:balance}
+#lamp{display:flex;gap:10px;align-items:center;text-align:start;background:#fff3c9;border-radius:18px;padding:8px 14px;margin:0;font-weight:700;max-width:34em}
+#lamp svg{width:30px;flex:none}
+#lamp[hidden]{display:none}
+#eq{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;font-weight:700}
+#eq .f{display:grid;grid-template-columns:auto auto;gap:5px 10px;align-items:center;text-align:start;font-size:16px}
+#eq .f hr{grid-column:1;width:64px;height:4px;background:var(--ink);border:0;margin:0}
+#eq .f hr+span{height:4px}
+#eq .v{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px}
+.bl{width:60px;height:56px;border:3px dashed #a98a80;border-radius:14px;font-size:30px;font-weight:900;line-height:1;background:#fff}
+.bl.on{border:4px solid var(--teal);background:#e2f4f3}
+.bl.bad{border:4px solid var(--red);background:#ffe9e6}
+#keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%;max-width:400px}
+#keys button{height:48px;border-radius:14px;background:var(--yel);font-weight:900;font-size:21px;box-shadow:0 3px 0 #cf9b16}
+#keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #cf9b16}
+#keys .glow{animation:glow .8s infinite;outline:4px solid var(--teal)}
+@keyframes glow{50%{transform:scale(1.12)}}
+#row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.res{font-size:30px;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px}
+#got{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#got li{background:#fff3c9;border-radius:16px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:17px;min-height:58px}
+#got b{font-size:20px;display:flex;align-items:center}#got .no{background:#eee7e3;color:#6b5a55}
+.why{margin:0;font-weight:700;max-width:28em}
+@media(min-width:600px) and (max-width:899px) and (min-height:900px){
+main{min-height:calc(100vh - 62px);grid-template-rows:1fr auto}
+#stage{display:flex;flex-direction:column}#bench{flex:1;gap:26px}#boxes>*{flex-basis:240px}
+#shop{min-height:240px}#who{width:180px}#say{font-size:24px;margin-bottom:50px}
+#tray svg{width:78px}#pick{width:124px;height:124px;padding:20px 16px}#src{font-size:20px}
+#panel{padding:28px 24px;gap:18px;min-height:430px;justify-content:center}#ask{font-size:24px}#keys{max-width:520px}#keys button{height:60px;font-size:25px}
+}
+@media(min-width:900px){
+#boxes>*{flex-basis:230px}
+main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:calc(100vh - 62px)}
+#stage{display:flex;flex-direction:column}#bench{flex:1}
+#shop{min-height:215px}#who{width:160px}#say{font-size:22px;margin-bottom:46px}
+#panel{justify-content:center;gap:20px;padding:28px}#ask{font-size:23px}
+}
+</style>
+<section id="panel" aria-live="polite">
+<p id="ask"></p>
+<div id="eq"></div>
+<p id="lamp" hidden></p>
+<div id="keys"></div>
+<div id="row"></div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:28px;padding:22px;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#3a1414b8}
+dialog h2{margin:0 0 12px;font-size:28px;line-height:1.15;font-weight:900}
+.card{background:#fff3c9;border-radius:20px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}
+.card h3{margin:0;font-size:25px;line-height:1.2;font-weight:900}
+.card h3 small{display:block;font-size:17px;font-weight:700;color:var(--teal)}
+.card .pic{display:flex;gap:6px;align-items:center;font-size:24px}
+.card .pic svg{width:62px}
+.card p{margin:4px 0 0;grid-column:1/-1}
+.card.no{background:#eee7e3;color:#6b5a55}
+@media(max-width:430px){.card .pic svg{width:46px}}
+dialog .go{display:block;margin:4px auto 0}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><button class="go" id="dgo"></button></dialog>
+
+<script>
+{
+const D=4, MAXBOX=3;               // 一個披薩切幾片（第一版固定 4）
+const $=i=>document.getElementById(i);
+const cn=['零','一','二','三','四','五','六','七','八','九','十','十一','十二'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fr=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`;
+
+/* ---------- 圖 ---------- */
+const pt=(r,a)=>{a=a*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
+const dot=(r,a,R,c)=>{const[x,y]=pt(r,a).split(' ');return `<circle cx="${x}" cy="${y}" r="${R}" fill="${c}"/>`};
+function wedge(a,sw,num,cls=''){
+  const m=a+sw/2,sec=r=>`M0 0L${pt(r,a)}A${r} ${r} 0 0 1 ${pt(r,a+sw)}Z`;
+  const [x,y]=pt(27,m).split(' ');
+  return `<g class="w ${cls}"><path d="${sec(48)}" fill="#c97b2e" stroke="#fff6e6" stroke-width="2.5" stroke-linejoin="round"/><path d="${sec(41)}" fill="#ffd466"/>`+
+  dot(32,m-sw*.24,6,'#d2402f')+dot(32,m+sw*.24,6,'#d2402f')+dot(16,m,5,'#d2402f')+dot(34,m,2.6,'#2f7d3b')+dot(24,m+sw*.2,2.2,'#2f7d3b')+
+  (num?`<circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><text x="${x}" y="${+y+5.5}" text-anchor="middle" font-size="16" font-weight="900" fill="#3a1414">${num}</text>`:'')+'</g>';
+}
+const pizza=(k,from=0,num=false,fresh=-1)=>{let s='';for(let i=0;i<D;i++){
+  s+=i<k?wedge(-90+i*360/D,360/D,num?from+i+1:0,i===fresh?'new':''):`<path d="M0 0L${pt(46,-90+i*360/D)}A46 46 0 0 1 ${pt(46,-90+(i+1)*360/D)}Z" fill="none" stroke="#b98a52" stroke-width="1.5" stroke-dasharray="4 4"/>`}return s};
+const plain=k=>`<svg viewBox="-51 -51 102 102" aria-hidden="true">${pizza(k)}</svg>`;
+const loose=(num,cls='')=>`<svg viewBox="-37 -51 74 54" aria-hidden="true">${wedge(-90-180/D,360/D,num,cls)}</svg>`;
+function box(k,o={}){
+  const lid=k===D&&!o.open;
+  return `<svg viewBox="0 0 120 124" aria-hidden="true"><rect x="3" y="9" width="114" height="113" rx="9" fill="#5d1013"/><rect x="3" y="4" width="114" height="112" rx="9" fill="#d9a868"/><rect x="8" y="9" width="104" height="102" rx="6" fill="#f2d3a2"/><g transform="translate(60 60)">${pizza(k,o.from||0,o.num,o.fresh)}</g>`+
+  (lid?`<g class="lid ${o.fresh===D-1?'new':''}"><path fill-rule="evenodd" d="M12 4H108A9 9 0 0 1 117 13V107A9 9 0 0 1 108 116H12A9 9 0 0 1 3 107V13A9 9 0 0 1 12 4ZM60 20A38 38 0 1 0 60 96A38 38 0 1 0 60 20Z" fill="#d9a868"/><circle cx="60" cy="58" r="38" fill="#ffffff2e" stroke="#a87436" stroke-width="2.5"/><rect x="36" y="94" width="48" height="20" rx="10" fill="#8e1b1f"/><text x="60" y="109" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">1 盒</text></g>`:'')+'</svg>';
+}
+const people=[
+ {s:'#f3c199',h:'#3b2417',c:'#0b6e6e',k:'M24 48C20 14 96 10 98 48C90 38 78 34 66 34C50 34 34 38 24 48Z'},
+ {s:'#e0a377',h:'#1f1a1a',c:'#8e1b1f',k:'M22 78C12 14 108 12 100 78L90 78C94 50 84 38 60 36C40 38 28 50 32 78Z'},
+ {s:'#ffd5b3',h:'#8a8580',c:'#3f5fa8',k:'M24 54C14 36 34 20 44 26C50 14 72 14 78 26C92 20 106 38 97 54C88 40 74 36 60 36C46 36 34 42 24 54Z'},
+ {s:'#c98a5e',h:'#2b1a12',c:'#b5476f',k:'M24 50C22 16 98 16 98 50C84 36 74 42 60 34C46 42 36 36 24 50ZM18 34a12 12 0 1 0 1 0ZM102 34a12 12 0 1 0 1 0Z'}];
+const person=(p,happy)=>`<svg viewBox="0 0 120 132" aria-hidden="true"><path d="M8 132C8 104 34 98 60 98S112 104 112 132Z" fill="${p.c}"/><path d="M60 98c26 0 52 6 52 34H78C80 116 72 104 60 98Z" fill="#0002"/><rect x="49" y="82" width="22" height="24" rx="10" fill="${p.s}"/><path d="M50 95q12 8 20-2v5q-10 8-20 2Z" fill="#0002"/><circle cx="24" cy="62" r="7" fill="${p.s}"/><circle cx="96" cy="62" r="7" fill="${p.s}"/><ellipse cx="60" cy="58" rx="36" ry="36" fill="${p.s}"/><path d="${p.k}" fill="${p.h}"/>`+
+ (happy?`<path d="M40 60q6-9 12 0M68 60q6-9 12 0" stroke="#2b1512" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 70q16 22 32 0Z" fill="#7a1a1d"/>`:`<circle cx="46" cy="59" r="4.5" fill="#2b1512"/><circle cx="74" cy="59" r="4.5" fill="#2b1512"/><path d="M50 74q10 8 20 0" stroke="#2b1512" stroke-width="3.5" fill="none" stroke-linecap="round"/>`)+
+ `<circle cx="36" cy="70" r="5" fill="#e8605055"/><circle cx="84" cy="70" r="5" fill="#e8605055"/></svg>`;
+const LAMP='<svg viewBox="0 0 30 38" aria-hidden="true"><path d="M15 1a13 13 0 0 0-8 23c2 2 2 3 2 5h12c0-2 0-3 2-5A13 13 0 0 0 15 1Z" fill="#f5a800"/><path d="M8 13a7 7 0 0 1 6-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="9" y="30" width="12" height="7" rx="3" fill="#7b5a50"/></svg>';
+const HAND='<svg viewBox="0 0 58 66"><path d="M20 6c5 0 6 4 6 8v16l16 4c8 2 10 6 9 13l-2 15H22C18 54 8 46 6 40c-1-5 4-6 8-3V14c0-4 1-8 6-8Z" fill="#fff" stroke="#3a1414" stroke-width="3.5" stroke-linejoin="round"/></svg>';
+
+/* ---------- 名詞 ---------- */
+const TERMS=[
+ {lv:1,t:'分數',e:'fraction',pic:()=>plain(3)+fr(3,4),p:'把一個東西平分成幾份，拿了其中幾份，就用分數來寫。'},
+ {lv:1,t:'單位分數',e:'unit fraction',pic:()=>plain(1)+fr(1,4),p:'平分以後的「一份」。unit 就是「一個單位」。其他分數都是由它一份一份合起來的。'},
+ {lv:2,t:'真分數',e:'proper fraction',pic:()=>plain(3)+fr(3,4),p:'還不到一整個，真的只是「一部分」，所以叫真分數。上面的數比下面小。'},
+ {lv:3,t:'假分數',e:'improper fraction',pic:()=>plain(4)+plain(1)+fr(5,4),p:'滿一整個或更多，全部用「片」來數。它長得像分數，卻已經不只是一部分，所以叫假分數。<b>它沒有寫錯，是完全正確的寫法！</b>剛好一整個的四分之四也算。'},
+ {lv:4,t:'帶分數',e:'mixed number',pic:()=>plain(4)+plain(1)+mx(1,1,4),p:'幾整盒，再「帶著」剩下的幾片。mixed 是「混在一起」：整數和真分數寫在一起。'}];
+
+/* ---------- 關卡 ---------- */
+const LV=[
+ {name:'一片',rounds:()=>[{n:1,steps:['place','imp','fill']}]},
+ {name:'幾片',rounds:()=>[{n:3,steps:['place','imp']},{n:2,steps:['place','imp']}]},
+ {name:'剛好裝滿',rounds:()=>[{n:4,steps:['place','imp','whole']},{n:8,steps:['place','imp','whole']}]},
+ {name:'裝盒',rounds:()=>[{n:5},{n:pick([6,7])},{n:pick([9,10,11])}].map(r=>({...r,steps:['place','imp','mix']}))},
+ {name:'拆盒',rounds:()=>[{n:pick([5,7])},{n:9},{n:pick([10,11])}].map(r=>({...r,open:1,steps:['open','imp']}))}];
+
+let S, busy=false, fresh=-1, pulse=0, idle;
+let P={lv:1,done:[]};
+try{P={...P,...JSON.parse(localStorage.getItem('pizza-fraction')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('pizza-fraction',JSON.stringify(P))}catch(e){}};
+
+const R=()=>S.rounds[S.r], step=()=>R().steps[S.st], over=()=>S.st>=R().steps.length;
+const W=()=>Math.floor(R().n/D), L=()=>R().n%D;
+function startLevel(l){P.lv=l;P.fin=false;save();S={lv:l,rounds:LV[l-1].rounds(),r:0,who:Math.floor(Math.random()*4)};startRound()}
+function startRound(){S.st=0;S.placed=0;S.opened=0;S.who=(S.who+1)%people.length;newStep()}
+function newStep(){S.tries=0;S.msg='';S.num=false;S.wob=false;S.bad=[];S.act=0;pulse=0;S.v=over()?[]:blanks().map(()=>0);render();if(S.st)$('row').scrollIntoView({block:'nearest'});else scrollTo(0,0)}
+
+/* 每一種「寫寫看」的空格和答案 */
+function blanks(){const n=R().n;return{
+  imp:[{l:'拿了幾片',a:n},{l:'一個披薩切幾片',a:D}],
+  mix:[{l:'滿的幾盒',a:W()},{l:'剩下幾片',a:L()},{l:'一個披薩切幾片',a:D}],
+  whole:[{l:'個披薩',a:n/D}],fill:[{l:'片',a:D}]}[step()]||[]}
+function ask(){const n=R().n;return{
+  place:n>D?'一片一片放進盒子。裝滿一盒，盖子會自己關起來。'.replace('盖','蓋'):'把披薩片放進盒子，放好就出餐。',
+  open:'店裡的盒子不夠了，這張單要一片一片裝盤。點盒子，把它拆開。',
+  imp:n===1?'一個披薩平分成 4 片，客人拿 1 片。這是幾分之幾個披薩？':`每一片都是 ${fr(1,D)} 個披薩。${n} 片合起來，怎麼寫？`,
+  mix:`同一份披薩，換個說法。先數滿的盒子，再數剩下的片。`,
+  whole:`${fr(n,D)} 個披薩剛好裝滿，也就是幾個披薩？`,
+  fill:`要幾片 ${fr(1,D)}，才能拼成一整個披薩？`}[step()]}
+
+/* ---------- 畫面 ---------- */
+const nav=()=>{$('nav').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}" class="${P.done.includes(i+1)?'done':''}" ${!S.fin&&S.lv===i+1?'aria-current="step"':''} aria-label="第 ${i+1} 關 ${l.name}">${i+1}</button>`).join('');};
+function render(){
+  if(S.fin)return closing();
+  const r=R(),end=over(),st=step(),n=r.n;
+  $('shop').className='';nav();
+  $('who').innerHTML=person(people[S.who],end);$('who').className=end?'yay':'';
+  $('say').innerHTML=end?'謝謝老闆，就是這樣！':r.open?`我要 <b>${W()}</b> 盒，再加 <b>${L()}</b> 片。`:`我要 <b>${n}</b> 片披薩。`;
+  // 工作台
+  let h='';
+  if(r.open){
+    h='<div id="boxes">'+Array.from({length:W()},(_,i)=>i<S.opened?`<div style="opacity:.55">${box(0,{open:1})}</div>`:`<button class="shut ${S.wob?'wob':''}" data-open aria-label="拆開這一盒">${box(D)}</button>`).join('')+'</div>';
+    const k=S.opened*D+L();
+    h+=`<div id="tray" aria-label="盤子上有 ${k} 片">${Array.from({length:k},(_,i)=>loose(S.num?i+1:0,fresh===99&&i>=k-D?'new':'')).join('')}</div>`;
+  }else{
+    const k=S.placed,nb=st==='place'?Math.min(MAXBOX,Math.floor(k/D)+1):Math.ceil(k/D);
+    h=`<div id="boxes" aria-label="盒子裡有 ${k} 片">`+Array.from({length:nb},(_,i)=>{const c=Math.max(0,Math.min(D,k-i*D));return `<div>${box(c,{from:i*D,num:S.num,fresh:fresh>=0?fresh-i*D:-1})}</div>`}).join('')+'</div>';
+    if(st==='place')h+=`<div id="src"><button id="pick" aria-label="放一片披薩">${loose(0)}</button><span>點一下，或拖進盒子</span><button class="sub" id="back" ${k?'':'disabled'}>拿回一片</button></div>`;
+  }
+  $('bench').innerHTML=h;$('bench').className=r.open?'op':'';fresh=-1;
+  // 題目
+  const B=end?[]:blanks();
+  $('ask').innerHTML=end?'':ask();$('ask').hidden=end;
+  const b=i=>`<button class="bl ${S.act===i?'on':''} ${S.bad.includes(i)?'bad':''}" data-b="${i}" aria-label="${B[i].l}，${S.v[i]||'空白'}">${S.v[i]||''}</button>`;
+  const F=(t,d)=>`<div class="f">${b(t)}<span>${B[t].l}</span><hr><span></span>${b(d)}<span>${B[d].l}</span></div>`;
+  let e='';
+  if(end)e=result();
+  else if(st==='imp')e=F(0,1);
+  else if(st==='mix')e=`<div class="v">${b(0)}<span>${B[0].l}</span></div>${F(1,2)}`;
+  else if(B.length)e=b(0)+`<span>${B[0].l}</span>`;
+  $('eq').innerHTML=e;$('eq').style.flexDirection=end?'column':'';
+  $('lamp').hidden=!S.msg;$('lamp').innerHTML=S.msg?LAMP+`<span>${S.msg}</span>`:'';
+  $('keys').innerHTML=B.length?Array.from({length:12},(_,i)=>`<button data-k="${i+1}" class="${pulse===i+1?'glow':''}">${i+1}</button>`).join(''):'';
+  $('keys').hidden=!B.length;$('keys').style.display=B.length?'':'none';
+  const last=S.r===S.rounds.length-1;
+  $('row').innerHTML=end?`<button class="go" id="next">${!last?'下一位客人':S.lv===5?'打烊囉':'看名詞卡'}</button>`
+   :`<button class="sub" id="help">給我提示</button><button class="go" id="ok" ${(B.length?S.v.every(Boolean):r.open||S.placed)?'':'disabled'}>${B.length?'寫好了':'出餐'}</button>`;
+  clearTimeout(idle);if(!end&&!S.tries)idle=setTimeout(()=>{const x=$('help');if(x)x.style.background='#ffcf4d'},25000);
+}
+function result(){
+  const n=R().n,w=W(),l=L(),say=`四分之${cn[n]}`;
+  if(S.lv===1)return `<div class="res">1 片 ＝ ${fr(1,D)} 個披薩</div><p class="why">讀作「四分之一」。4 片就能拼成一整個。</p>`;
+  if(S.lv===2)return `<div class="res">${n} 片 ＝ ${fr(n,D)} 個披薩</div><p class="why">讀作「${say}」。${n} 個四分之一合起來，還不到一整個。</p>`;
+  if(S.lv===3)return `<div class="res">${fr(n,D)} ＝ ${w}</div><p class="why">「${say}」剛好裝滿 ${w} 盒，一片都沒剩。</p>`;
+  const m=`${cn[w]}又四分之${cn[l]}`;
+  if(S.lv===4)return `<div class="res">${fr(n,D)} ＝ ${mx(w,l,D)}</div><p class="why">「${say}」和「${m}」一樣多。<br>${n} 片，每 4 片裝一盒：${n} ÷ 4 ＝ ${w} 盒，剩 ${l} 片。</p>`;
+  return `<div class="res">${mx(w,l,D)} ＝ ${fr(n,D)}</div><p class="why">「${m}」和「${say}」一樣多。<br>${w} 盒拆成 ${w} × 4 ＝ ${w*D} 片，再加 ${l} 片，共 ${n} 片。</p>`;
+}
+
+/* ---------- 打烊：第 5 關之後的結局 ---------- */
+const GOT=[['單位分數',fr(1,4)],['真分數',fr(3,4)],['假分數',fr(4,4)],['裝盒',fr(7,4)+'＝'+mx(1,3,4)],['拆盒',mx(2,1,4)+'＝'+fr(9,4)]];
+function closing(){
+  clearTimeout(idle);
+  const miss=LV.map((l,i)=>i+1).filter(i=>!P.done.includes(i));
+  nav();
+  $('shop').className='all';$('who').className='';$('who').innerHTML=people.map(p=>person(p,true)).join('');$('say').innerHTML='';
+  const C=['#ffcf4d','#fff','#0b6e6e','#ffcf4d'];
+  $('bench').className='shutdown';
+  $('bench').innerHTML=`<div id="conf" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;background:${C[i%4]};animation-delay:${(i%9)*.22}s"></i>`).join('')}</div><div id="sign"><b>今日打烊</b><span>披薩全部送完了</span></div>`;
+  $('ask').hidden=false;$('ask').innerHTML=miss.length?'今天的單都送完了，老闆辛苦了！':'五關全部完成，你是披薩分數店的好老闆！';
+  $('eq').style.flexDirection='column';
+  $('eq').innerHTML=`<ul id="got">${GOT.map((g,i)=>`<li class="${miss.includes(i+1)?'no':''}"><span>${g[0]}</span>${miss.includes(i+1)?'<small>還沒玩</small>':`<b>${g[1]}</b>`}</li>`).join('')}</ul><p class="why">${miss.length?`還有第 ${miss.join('、')} 關沒玩過，想玩就點上面的數字。`:'裝盒和拆盒，披薩都一樣多，只是換個說法。'}</p>`;
+  $('lamp').hidden=true;$('keys').innerHTML='';$('keys').style.display='none';
+  $('row').innerHTML='<button class="sub" id="again">再開一次店</button><button class="go" id="mycards">看我的名詞卡</button>';
+}
+
+/* ---------- 三層提示 ---------- */
+function point(el,cb){
+  busy=true;const q=el.getBoundingClientRect(),h=document.createElement('div');h.id='hand';h.innerHTML=HAND;
+  h.style.left=innerWidth/2+'px';h.style.top=innerHeight-90+'px';document.body.append(h);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.left=q.x+q.width/2-20+'px';h.style.top=q.y+q.height/2-6+'px'}));
+  setTimeout(()=>h.classList.add('tap'),650);
+  setTimeout(()=>{h.remove();busy=false;cb()},1100);
+}
+function show(id){const e=$(id),q=e.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)e.scrollIntoView({block:'nearest'})}
+function hint(){
+  S.tries++;const t=Math.min(3,S.tries),st=step(),n=R().n;
+  if(st==='place'){
+    if(S.placed===n){S.msg='片數剛剛好，可以按「出餐」了。';return render()}
+    if(t===1)S.msg='再看一次訂單，客人要幾片？';
+    if(t>=2){S.num=true;S.msg=`幫你標上號碼了。現在有 ${S.placed} 片。`}
+    render();
+    if(t===3){show('bench');const add=S.placed<n;point($(add?'pick':'back'),()=>{S.msg=add?'小手放了一片，剩下的換你。':'小手拿回一片，再數數看。';put(add?1:-1)})}
+  }else if(st==='open'){
+    if(S.opened===W()){S.msg='盒子都拆開了，可以按「出餐」。';return render()}
+    if(t===1)S.msg='單位不一樣喔：這張單要用「片」，可是還有「盒」。';
+    if(t>=2){S.wob=true;S.msg='晃來晃去的那盒，好像想被打開。'}
+    render();
+    if(t===3){show('bench');point(document.querySelector('[data-open]'),()=>{S.msg='一盒拆開是 4 片。'+(S.opened+1<W()?'剩下的換你拆。':'再來換你出餐。');openBox()})}
+  }else{
+    const B=blanks(),w=B.map((b,i)=>S.v[i]===b.a?-1:i).filter(i=>i>=0);
+    if(!w.length){S.msg='看起來都寫好了，按「寫好了」試試看。';return render()}
+    if(t===1)S.msg={imp:'下面寫一個披薩切幾片，上面寫一共拿了幾片。',mix:'蓋起來的有幾盒？沒裝滿的那盒有幾片？',whole:'數數看，裝滿了幾盒？',fill:'看看盒子裡的虛線，一個披薩分成幾片？'}[st];
+    if(t>=2){S.num=st==='imp';S.bad=w.filter(i=>S.v[i]);S.msg=diag()}
+    render();
+    if(t===3){
+      const i=w[0],el=document.querySelector(`[data-b="${i}"]`);show('eq');
+      if(w.length>1)point(el,()=>{S.v[i]=B[i].a;S.bad=S.bad.filter(x=>x!==i);S.act=w[1];S.msg='小手幫你填了一格，剩下的換你。';render()});
+      else{S.act=i;pulse=B[i].a;S.msg='試試看會動的那個數字。';render()}
+    }
+  }
+}
+/* 依照寫錯的樣子，給不同的話 */
+function diag(){
+  const st=step(),v=S.v,n=R().n;
+  if(st==='imp'&&v[0]&&v[1]){
+    if(v[0]===D&&v[1]===n&&n!==D)return'上下放反了。下面是一個披薩切幾片，上面是拿了幾片。';
+    if(v[0]*D===n*v[1])return'大小一樣，很厲害！不過我們的披薩切 4 片，請用「四分之幾」來寫。';
+    if(v[1]!==D)return'下面的數看「一個」披薩切成幾片，不是全部有幾片。';
+    return'片數不太對，照著號碼再數一次。';
+  }
+  if(st==='mix'&&v.every(Boolean)){
+    if(v[2]===D&&v[0]*D+v[1]===n)return'一樣多，可是剩下的片還可以再裝滿一盒喔。';
+    if((v[0]*v[2]+v[1])*D===n*v[2])return'大小一樣，很厲害！不過我們的披薩切 4 片，請用「四分之幾」來寫。';
+    if(v[1]===n)return'裝進滿盒的片已經算過了，這裡只寫沒裝滿的那幾片。';
+    if(v[2]!==D)return'下面的數看「一個」披薩切成幾片。';
+  }
+  return{imp:'幫你標上號碼了，照著數數看。',mix:'蓋著蓋子的是「盒」，沒蓋的那盒數「片」。',whole:'每一盒就是一個披薩。',fill:'一格虛線放一片，全部放滿要幾片？'}[st];
+}
+
+/* ---------- 動作 ---------- */
+function put(d){const k=S.placed+d;if(k<0||k>MAXBOX*D)return;S.placed=k;fresh=d>0?k-1:-1;render()}
+function openBox(){S.opened++;S.wob=false;fresh=99;render()}
+function check(){
+  const st=step(),B=blanks();
+  const ok=st==='place'?S.placed===R().n:st==='open'?S.opened===W():B.every((b,i)=>b.a===S.v[i]);
+  if(!ok)return hint();
+  S.st++;newStep();
+}
+function cards(ts,all){return ts.map(t=>all&&!P.done.includes(t.lv)?`<div class="card no"><h3>還沒認識</h3><p>玩完第 ${t.lv} 關就會出現。</p></div>`:`<div class="card"><h3>${t.t}<small lang="en">${t.e}</small></h3><div class="pic">${t.pic()}</div><p>${t.p}</p></div>`).join('')}
+let after=null;
+function dialog(title,body,btn,cb){$('dt').textContent=title;$('db').innerHTML=body;$('dgo').textContent=btn;after=cb;$('dlg').showModal();$('dlg').scrollTop=0}
+function finish(){
+  const l=S.lv;if(!P.done.includes(l))P.done.push(l);save();render();
+  if(l<5)dialog('你剛剛做的，叫做這個',cards(TERMS.filter(t=>t.lv===l)),`去第 ${l+1} 關：${LV[l].name}`,()=>startLevel(l+1));
+  else{P.fin=S.fin=true;save();render();scrollTo(0,0)}
+}
+$('dgo').onclick=()=>{const f=after;after=null;$('dlg').close();f&&f()};
+$('book').onclick=()=>{if(!busy)dialog('我的名詞卡',cards(TERMS,true),'回到店裡',null)};
+
+let drag=null,moved=false;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||busy||!S||$('dlg').open)return;
+  if(b.dataset.l)startLevel(+b.dataset.l);
+  else if(b.id==='pick'){if(moved){moved=false;return}put(1);$('pick').focus({preventScroll:true})}
+  else if(b.id==='back')put(-1);
+  else if('open' in b.dataset&&step()==='open')openBox();
+  else if(b.dataset.b){S.act=+b.dataset.b;render()}
+  else if(b.dataset.k){S.v[S.act]=+b.dataset.k;S.bad=S.bad.filter(x=>x!==S.act);pulse=0;const i=S.v.findIndex(x=>!x);if(i>=0)S.act=i;render()}
+  else if(b.id==='ok')check();
+  else if(b.id==='help')hint();
+  else if(b.id==='again')startLevel(1);
+  else if(b.id==='mycards')dialog('我的名詞卡',cards(TERMS,true),'收好了',null);
+  else if(b.id==='next'){if(S.r<S.rounds.length-1){S.r++;startRound()}else finish()}
+});
+document.addEventListener('pointerdown',e=>{moved=false;const p=e.target.closest('#pick');if(p&&!busy)drag={x:e.clientX,y:e.clientY,g:null}});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10){drag.g=document.createElement('div');drag.g.id='ghost';drag.g.innerHTML=loose(0);document.body.append(drag.g);moved=true}
+  if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}
+});
+const drop=e=>{
+  if(!drag)return;const g=drag.g;drag=null;if(!g)return;g.remove();
+  const q=$('boxes').getBoundingClientRect();
+  if(e.type==='pointerup'&&step()==='place'&&e.clientY>q.top-20&&e.clientY<q.bottom+10&&e.clientX>q.left&&e.clientX<q.right)put(1);
+};
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+const boot=d=>{if(d&&d.S){S=d.S;render()}else{const f=P.fin;startLevel(Math.min(5,Math.max(1,P.lv|0)));if(f){P.fin=S.fin=true;save();render()}}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
